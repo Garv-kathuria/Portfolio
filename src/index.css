@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+ 
+  body {
+    @apply bg-dark text-white antialiased overflow-x-hidden;
+    scroll-behavior: smooth;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-200;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neon-teal/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neon-teal/60;
+  }
+}
+
+@layer components {
+  .glow-text {
+    @apply text-neon-teal animate-glow;
+  }
+
+  .glow-border {
+    @apply border border-neon-teal/30
+           shadow-[0_0_15px_rgba(0,243,255,0.3)]
+           transition-all duration-300;
+  }
+
+  .glow-border-hover {
+    @apply hover:border-neon-teal
+           hover:shadow-[0_0_25px_rgba(0,243,255,0.5)]
+           transition-all duration-300;
+  }
+
+  .glass-card {
+    @apply bg-dark-200/50 backdrop-blur-sm
+           border border-white/10 rounded-2xl;
+  }
+
+  .section-padding {
+    @apply px-4 md:px-8 lg:px-16 py-20 md:py-28;
+  }
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
